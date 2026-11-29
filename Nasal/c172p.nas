@@ -95,7 +95,7 @@ var autostart = func (msg=1) {
 
     # Insta-Spin up gyros
     setprop("/instrumentation/heading-indicator/spin", 1.0);
-    setprop("/instrumentation/turn-indicator/spin", 1.0);
+    setprop("/instrumentation/turn-indicator/gyro/spin", 1.0);
     setprop("/instrumentation/attitude-indicator/spin", 1.0);
 
     # Set heading offset

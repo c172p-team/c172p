@@ -33,19 +33,21 @@ var autostart = func (msg=1) {
     }
 
     # Setting lights
-    setprop("/controls/lighting/nav-lights", 1);
-    setprop("/controls/lighting/strobe", 1);
+    #setprop("/controls/lighting/nav-lights", 1);
+    #setprop("/controls/lighting/strobe", 1);
     setprop("/controls/lighting/beacon", 1);
 
+
     # Setting instrument lights if needed
-    #var light_level = 1-getprop("/rendering/scene/diffuse/red");
-	var light_level = 1-.5;
-    if (light_level > .6) {
+    var light_level = getprop("/environment/climate/daytime-pct")*.01;
+    if (light_level <= .265 or light_level >=.734) {
         if (!getprop("/controls/panel/glass")){
             if (getprop("/controls/lighting/instruments-norm") == 0) {
-                if (light_level > .8) light_level = .8;
-                setprop("/controls/lighting/instruments-norm", light_level);
+                #this might need adjusting according to scene light level
+                setprop("/controls/lighting/instruments-norm", .5);
             }
+            #check radio stack to comfirm /controls/lighting/radio-norm defaults always to .25 if power to stack is on
+            #if not, it needs a if statement to control on/off/norm level
             setprop("/controls/switches/dome-red", 1);
         }
         if (getprop("/controls/panel/glass")) {
